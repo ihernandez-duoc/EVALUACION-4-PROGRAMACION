@@ -47,3 +47,29 @@ def agregar_paciente(pacientes):
     texto_edad = input("Edad: ")
     texto_temperatura = input("Temperatura: ")
     #a continuación, se validan los datos ingresados como texto. Si alguno no es válido, se muestra un mensaje de error y no se registra al paciente.
+    datos_validos = True
+    if not validar_nombre(nombre):
+            print("Error: el nombre no puede estar vacío ni ser solo espacios.")
+            datos_validos = False
+            
+    if not validar_edad(texto_edad):
+            print("Error: la edad debe ser un número entero mayor que cero.")
+            datos_validos = False
+    if not validar_temperatura(texto_temperatura):
+            print("Error: la temperatura debe ser un número entre 35.0 y 42.0.")
+            datos_validos = False
+    ##Parte validando que todo está bien. Cada validación que falla muestra su mensaje  y cambia datos_validos a False.
+    if not datos_validos:
+            print("No se registró al paciente.")
+            return
+        #Si algo falló, avisa y sale de la función sin agregar nada.
+    
+    paciente = {
+            "nombre": nombre.strip(),
+            "edad": int(texto_edad),
+            "temperatura": float(texto_temperatura.replace(",", ".")),
+            "atendido": False,
+        }
+    pacientes.append(paciente)
+    print("Paciente registrado correctamente.")
+    #Si todo es válido, crea el diccionario con los tipos correctos y atendido en False. Luego lo agrega a la lista con append.
